@@ -1,0 +1,3 @@
+pygame
+gpsd-py3
+requests
