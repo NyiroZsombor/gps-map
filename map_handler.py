@@ -10,8 +10,7 @@ def coords_to_pos(zoom: int, lat: float, lon: float) -> tuple[float, float]:
 
     return x, y
 
-def get_tile(z: int, x: float, y: float) -> Path | None:
-    x, y = map(int, coords_to_pos(z, x, y))
+def get_tile(z: int, x: int, y: int) -> Path | None:
     path = Path(f"cache/{z}/{x}/{y}.png")
 
     if path.exists():
@@ -34,6 +33,6 @@ def get_tile(z: int, x: float, y: float) -> Path | None:
 if __name__ == "__main__":
     import sys
     z = int(sys.argv[1])
-    x, y = map(float, sys.argv[2:4])
+    x, y = map(int, coords_to_pos(z, *map(float, sys.argv[2:4])))
     print(get_tile(z, x, y))
 
