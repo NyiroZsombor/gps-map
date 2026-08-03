@@ -64,9 +64,9 @@ def get_screen_pos(zoom: int, lat: float, lon: float) -> tuple[int, int]:
 
     return int(scr_x), int(scr_y)
 
-
-scr_size = scr_width, scr_height = (1280, 720)
-screen = pg.display.set_mode(scr_size)
+pg.mouse.set_visible(False)
+screen = pg.display.set_mode((0, 0), pg.FULLSCREEN)
+scr_size = scr_width, scr_height = screen.get_size()
 clock = pg.time.Clock()
 fps = 24
 running = True
